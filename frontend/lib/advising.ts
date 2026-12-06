@@ -1,0 +1,12 @@
+import type { StandardUserProfile } from "@/features/standard-profile/profile";
+import type { CachedProfileStatus } from "@/features/standard-profile/profile-cache";
+import type { Program } from "./types";
+export type Intention = { major: string; countries: string[]; budget: number | null; entry_year: number; entry_term: "fall" | "spring" | "summer" | "winter"; orientation: "employment" | "research" | "undecided"; preferences: string; rank_max: number };
+export type AdvisingState = { profile_step: number | null; profile_started: boolean; standard_profile: StandardUserProfile; profile_status: CachedProfileStatus; intention: Intention; shortlist_ids: string[]; ai_available: boolean };
+export type School = { university: string; country_region: string; rank_display: string; rank_min: number };
+export type Candidate = { program: Program; relevance_reason: string };
+export type ResearchJob = { id: string; status: "queued" | "running" | "completed" | "failed"; kind: "discover" | "research"; program_id: string | null; school: string; intention: Intention; result: { programs?: Candidate[] }; error: string | null; created_at: string };
+export type Requirement = { id: string; title: string; text: string; category: string; required: boolean; source_url: string | null; evidence: string; source_year: number | null; source_term: string | null; status: "met" | "not_met" | "unknown" | "informational"; reason: string };
+export type Assessment = { program: Program; researched: boolean; requirements: Requirement[]; summary: string; checked_at?: string; coverage_note?: string; deadline?: string | null; deadline_confirmed?: boolean; deadline_source?: string | null; deadline_year?: number | null; deadline_term?: string | null; budget_fit?: string; budget_evidence?: string | null; budget_source?: string | null; tuition_note?: string | null };
+export const terms: Record<string, string> = { fall: "秋季", spring: "春季", summer: "夏季", winter: "冬季" };
+export const requirementLabels = { met: "已满足明确条件", not_met: "明确差距", unknown: "待确认", informational: "参考条件" };

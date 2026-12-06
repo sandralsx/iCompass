@@ -1,0 +1,11 @@
+/* Placement only; the wizard's existing typography, palette and controls are reused. */
+.profile-resume-import{margin-bottom:24px}
+.profile-resume-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.profile-resume-entry .field-help{margin:7px 0 0}
+.profile-resume-formats{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0}
+.profile-resume-preview{margin:16px 0;max-height:260px;overflow:auto}
+.profile-resume-preview>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:7px 0}
+.profile-resume-preview dd{margin:0;overflow-wrap:anywhere}
+.profile-resume-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.wizard-import-fields{border:0;padding:0;margin:0;min-width:0}
+@media(max-width:480px){.profile-resume-entry{align-items:stretch}.profile-resume-entry>.button{width:100%;justify-content:center}.profile-resume-preview>div{grid-template-columns:1fr;gap:4px}}

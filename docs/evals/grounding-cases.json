@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "Synthetic contract cases, not real-model accuracy labels.",
+  "program": {"id":"program-a","city":"Vancouver","research":{"source_ids":["source-a"]}},
+  "pages": {
+    "source-a":{"url":"https://example.edu/a","text":"Vancouver applicants need IELTS 7.0. A current CV is required. Okanagan applicants need IELTS 6.5. Scores remain valid for 2 years."},
+    "source-b":{"url":"https://example.edu/b","text":"Vancouver applicants need IELTS 7.0."}
+  },
+  "cases": [
+    {"id":"valid_quote","kind":"claim","text":"IELTS 7.0 is required.","quote":"Vancouver applicants need IELTS 7.0.","expected":"accepted"},
+    {"id":"valid_number_word","kind":"claim","text":"Validity is 2 years.","quote":"Scores remain valid for 2 years.","expected":"accepted"},
+    {"id":"forged_quote","kind":"claim","text":"A portfolio is required.","quote":"A portfolio is required.","expected":"unsupported_quote"},
+    {"id":"invented_score","kind":"claim","text":"IELTS 8.0 is required.","quote":"Vancouver applicants need IELTS 7.0.","expected":"unsupported_number"},
+    {"id":"cross_program_source","kind":"claim","text":"IELTS 7.0 is required.","quote":"Vancouver applicants need IELTS 7.0.","source_id":"source-b","expected":"source_scope_mismatch"},
+    {"id":"uncited_source","kind":"claim","text":"IELTS 7.0 is required.","quote":"Vancouver applicants need IELTS 7.0.","source_ids":[],"expected":"source_scope_mismatch"},
+    {"id":"missing_claims","kind":"claim","claims":[],"expected":"missing_claims"},
+    {"id":"wrong_campus","kind":"claim","text":"IELTS 6.5 is required.","quote":"Okanagan applicants need IELTS 6.5.","expected":"ambiguous_campus"},
+    {"id":"invented_cycle","kind":"claim","text":"The 2027 intake needs IELTS 7.0.","quote":"Vancouver applicants need IELTS 7.0.","expected":"unsupported_number"},
+    {"id":"invented_material_count","kind":"claim","text":"3 CVs are required.","quote":"A current CV is required.","expected":"unsupported_number"},
+    {"id":"scale_explicit","kind":"criterion","criterion":{"field":"gpa","minimum":3.0,"scale":4},"quote":"A GPA of 3.0 on a 4 point scale is required.","expected":"accepted"},
+    {"id":"scale_invented","kind":"criterion","criterion":{"field":"gpa","minimum":3.0,"scale":4},"quote":"A GPA of 3.0 is required.","expected":"criterion:unsupported_scale"},
+    {"id":"validity_years_to_months","kind":"criterion","criterion":{"field":"IELTS","minimum":7,"valid_months":24},"quote":"IELTS 7 is required. Scores remain valid for 2 years.","expected":"accepted"},
+    {"id":"validity_invented","kind":"criterion","criterion":{"field":"IELTS","minimum":7,"valid_months":24},"quote":"IELTS 7 is required.","expected":"criterion:unsupported_validity"},
+    {"id":"version_invented","kind":"criterion","criterion":{"field":"TOEFL","minimum":100,"version":"iBT Home Edition"},"quote":"TOEFL 100 is required.","expected":"criterion:unsupported_version"},
+    {"id":"version_explicit","kind":"criterion","criterion":{"field":"TOEFL","minimum":100,"version":"iBT"},"quote":"TOEFL iBT 100 is required.","expected":"accepted"},
+    {"id":"accepted_course_invented","kind":"criterion","criterion":{"field":"courses","accepted":["Linear Algebra"]},"quote":"Applicants need Calculus.","expected":"criterion:unsupported_accepted_value"},
+    {"id":"component_invented","kind":"criterion","criterion":{"field":"IELTS","minimum":7,"components":{"writing":6.5}},"quote":"IELTS 7 is required.","expected":"criterion:unsupported_number"}
+  ]
+}

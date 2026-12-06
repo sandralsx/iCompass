@@ -1,0 +1,92 @@
+name: iCompass checks
+
+on: [push, pull_request]
+
+jobs:
+  agent-harness:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      CATALOG_AUTO_REFRESH: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - run: python -m pip install -r backend/requirements.lock
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m ruff check backend scripts dev.py
+      - run: python -m ruff format --check backend scripts dev.py
+      - run: python scripts/verify_agent_harness.py --report artifacts/agent-quality.json
+      - run: python scripts/evaluate_agent_outputs.py --report artifacts/grounding-eval.json
+      - run: python scripts/replay_agents.py
+      - run: python scripts/replay_recovery.py --transport mcp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-harness-reports
+          include-hidden-files: true
+          path: |
+            artifacts/*.json
+            .tmp/engineering-harness-*/pytest.xml
+            .tmp/agent-replay-*/report.json
+            .tmp/mcp-recovery-replay-*/report.json
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      ICOMPASS_RESEARCH_ENGINE: legacy
+      ICOMPASS_RESEARCH_TRANSPORT: local
+      ICOMPASS_EXECUTION_MODE: inline
+      CATALOG_AUTO_REFRESH: "0"
+      DEEPSEEK_API_KEY: ""
+      DATABASE_URL: sqlite:///./data/ci-bootstrap.sqlite
+      QS_RANKINGS_DB: ./data/no-rankings.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r backend/requirements.lock
+      - run: python -m pytest -q
+        working-directory: backend
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Check background import regressions
+        run: |
+          node node_modules/typescript/bin/tsc components/workflow/resumeImport.ts --target es2022 --module commonjs --outDir ../.tmp/background-editor-tests --skipLibCheck
+          node --test tests/background-import.test.cjs
+      - run: npm run build
+      - name: Check workspace navigation regressions
+        run: |
+          node node_modules/typescript/bin/tsc components/workflow/workspaceNavigation.ts --target es2022 --module commonjs --outDir ../.tmp/workspace-ui-tests --skipLibCheck
+          node --test tests/workspace-navigation.test.cjs
+      - name: Check password policy
+        run: |
+          node node_modules/typescript/bin/tsc lib/auth-policy.ts --target es2022 --module commonjs --outDir ../.tmp/auth-policy-tests --skipLibCheck
+          node --test tests/auth-policy.test.cjs
+      - name: Check program comparison and chat keys
+        run: |
+          node node_modules/typescript/bin/tsc components/workflow/programComparison.ts components/workflow/chatKeyboard.ts --target es2022 --module commonjs --outDir ../.tmp/program-ui-tests --skipLibCheck
+          node --test tests/program-comparison.test.cjs
+      - name: Check editable application progress and view synchronization
+        run: |
+          node node_modules/typescript/bin/tsc components/workflow/applicationProgress.ts components/workflow/workspaceSync.ts --target es2022 --module commonjs --outDir ../.tmp/progress-ui-tests --skipLibCheck
+          node --test tests/application-progress.test.cjs

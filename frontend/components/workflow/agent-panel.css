@@ -1,0 +1,18 @@
+.wf-agent-shell{min-width:0}
+.wf-agent-shell.is-expanded{min-height:260px}
+.wf-page .wf-agent-dialog{position:static;width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible}
+.wf-agent-dialog .wf-chat-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wf-agent-dialog .wf-agent-expand{display:inline-flex;align-items:center;gap:5px}
+.wf-page .wf-agent-dialog.is-expanded{position:fixed;inset:0;width:min(860px,calc(100vw - 40px));height:min(820px,calc(100dvh - 40px));max-height:calc(100dvh - 40px);margin:auto;overflow:hidden;border-radius:14px;background:var(--ui-surface,#fff);box-shadow:0 24px 80px #0003}
+.wf-agent-dialog::backdrop{background:rgba(24,27,39,.42)}
+.wf-page .wf-agent-dialog.is-expanded>.wf-panel{display:flex;flex-direction:column;height:100%;box-sizing:border-box;margin:0;padding:24px;border:1px solid var(--ui-border);overflow:hidden}
+.wf-page .wf-agent-dialog.is-expanded .wf-agent-content{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}
+.wf-page .wf-agent-dialog.is-expanded .wf-messages{flex:1;height:auto;max-height:none;min-height:120px;overflow:auto;padding:8px 12px 8px 0}
+.wf-page .wf-agent-dialog.is-expanded .wf-chat-topic{display:block}
+.wf-page .wf-agent-dialog.is-expanded .wf-chat-compose{flex-shrink:0;margin-top:12px}
+.wf-page .wf-agent-dialog.is-expanded .wf-chat-compose textarea{height:100px;min-height:80px;max-height:180px}
+.wf-page .wf-agent-dialog.is-expanded .wf-empty{padding:20px}
+.wf-page .wf-agent-dialog.is-expanded .wf-empty h3{display:block}
+.wf-page .wf-agent-dialog.is-expanded .wf-chat-actions{font-size:13px}
+.wf-page .wf-agent-dialog.is-expanded .wf-prose{font-size:15px;line-height:1.8}
+@media(max-width:760px){.wf-page .wf-agent-dialog.is-expanded{width:calc(100vw - 20px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}.wf-page .wf-agent-dialog.is-expanded>.wf-panel{padding:16px}.wf-page .wf-agent-dialog.is-expanded .wf-chat-compose textarea{font-size:16px}}

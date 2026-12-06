@@ -1,0 +1,19 @@
+.wf-compact .wf-progress-scroll .wf-progress-table{table-layout:fixed;width:1515px;min-width:1515px}
+.wf-compact .wf-progress-scroll .wf-progress-table th,.wf-compact .wf-progress-scroll .wf-progress-table td{padding:12px 10px;vertical-align:top;white-space:normal}
+.wf-compact .wf-progress-scroll .wf-progress-table th:first-child{width:235px;min-width:235px;position:sticky;left:0;background:var(--ui-paper,#fff);z-index:2}
+.wf-compact .wf-progress-scroll .wf-progress-table thead th:first-child{z-index:4;background:var(--ui-lilac-wash,#f3f1fb)}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(2),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(2){width:215px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(3),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(3){width:140px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(4),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(4){width:130px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(5),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(5){width:170px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(6),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(6){width:130px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(7),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(7){width:175px}
+.wf-compact .wf-progress-scroll .wf-progress-table th:nth-child(8),.wf-compact .wf-progress-scroll .wf-progress-table td:nth-child(8){width:220px}
+.wf-compact .wf-progress-table select,.wf-compact .wf-progress-table input,.wf-compact .wf-progress-table textarea{width:100%;min-height:42px;font:inherit;font-size:13px;background:#fff;border:1px solid var(--ui-input-line);border-radius:6px;padding:8px;box-sizing:border-box}
+.wf-compact .wf-progress-table textarea{resize:vertical;white-space:pre-wrap}
+.wf-compact .wf-progress-table [aria-invalid=true]{border-color:#a32a37}
+.wf-compact .wf-progress-receipts{display:flex;align-items:flex-end;gap:6px}
+.wf-compact .wf-progress-receipts label{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;margin:0;font-size:12px;font-weight:400}
+.wf-progress-receipts label>span{color:var(--ui-muted)}
+.wf-progress-receipts>span{padding-bottom:10px}
+.wf-compact .wf-progress-table th>.wf-text{font-size:12px;margin-top:8px}

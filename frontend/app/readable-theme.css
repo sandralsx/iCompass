@@ -1,0 +1,66 @@
+/* Official Radix Colors 3.0.0 scales; homepage styling remains unchanged. */
+@import "@radix-ui/colors/gray.css";
+@import "@radix-ui/colors/blue.css";
+@import "@radix-ui/colors/iris.css";
+@import "@radix-ui/colors/amber.css";
+@import "@radix-ui/colors/red.css";
+
+body:has(.guided-app:not(.landing-app)){
+ --paper:#fff;
+ --white:#fff;
+ --ink:var(--gray-12);
+ --muted:var(--gray-11);
+ --line:var(--gray-6);
+ --input-line:var(--gray-8);
+ --ui-ink:var(--gray-12);
+ --ui-muted:var(--gray-11);
+ --ui-border:var(--gray-6);
+ --ui-input-line:var(--gray-8);
+ --ui-blue-wash:var(--blue-2);
+ --ui-blue-soft:var(--blue-3);
+ --ui-blue-line:var(--blue-7);
+ --ui-blue-ink:var(--blue-12);
+ --ui-blue-strong:var(--blue-9);
+ --ui-lilac-wash:var(--iris-2);
+ --ui-lilac-soft:var(--iris-3);
+ --ui-lilac-line:var(--iris-7);
+ --ui-lilac-ink:var(--iris-11);
+ --ui-action-bg:var(--iris-4);
+ --ui-action-hover:var(--iris-5);
+ --ui-action-ink:var(--iris-12);
+ --butter:var(--amber-2);
+ --warning:var(--amber-12);
+ --warning-soft:var(--amber-2);
+ --danger:var(--red-11);
+ --danger-soft:var(--red-3);
+ --font-body:"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+ background:#fff;
+ color:var(--gray-12);
+ font-family:var(--font-body);
+ font-weight:400;
+}
+body:has(.guided-app:not(.landing-app)) .guided-app{background:#fff}
+body:has(.guided-app:not(.landing-app)) :is(.app-sidebar,.app-topbar,.auth-dialog,.wf-explore-dialog,.wf-detail-dialog){background:#fff}
+body:has(.guided-app:not(.landing-app)) :is(.score-box,.profile-final,.wf-empty,.wf-merge-row,.wf-message){background:var(--gray-2)}
+body:has(.guided-app:not(.landing-app)) :is(.outline-card,.intention-preview,.wf-welcome){background:var(--amber-2);border-color:var(--amber-6)}
+body:has(.guided-app:not(.landing-app)) progress{background:var(--gray-4)}
+body:has(.guided-app:not(.landing-app)) progress::-webkit-progress-bar{background:var(--gray-4)}
+body:has(.guided-app:not(.landing-app)) .wf-tag.information_needed, body:has(.guided-app:not(.landing-app)) .wf-tag.needs_review{background:var(--iris-3);color:var(--iris-11)}
+body:has(.guided-app:not(.landing-app)) :is(.validation-summary,.wizard-validation,.draft-conflict){background:var(--amber-2);border-color:var(--amber-6);color:var(--amber-12)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-page,.wizard-page){font-family:var(--font-body);font-size:15px;color:var(--gray-12)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-heading h1,.wizard-heading h1){font-family:var(--font-body);font-weight:600;color:var(--gray-12);letter-spacing:0}
+body:has(.guided-app:not(.landing-app)) :is(.wf-nav-title,.wizard-axis-title,.wf-browser-heading h2,.wf-empty h2,.auth-dialog h2,.wf-explore-dialog h2){font-family:var(--font-body);font-weight:600;color:var(--gray-12)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-panel h2,.wf-panel h3,.wf-browser-row h3>button){font-family:var(--font-body);font-weight:600;color:var(--gray-12)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-nav nav>a,.site-nav>a,.wizard-axis button){font-size:14px;font-weight:500;color:var(--gray-11)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-nav nav>a[aria-current=page],.site-nav>a.current,.wizard-axis button[aria-current=step]){font-weight:600;color:var(--gray-12)}
+body:has(.guided-app:not(.landing-app)) :is(.button,.wf-chips>button,.choice,.wf-toggle button,.wf-group-tabs>button){font-weight:600}
+body:has(.guided-app:not(.landing-app)) :is(label,legend){color:var(--gray-12);font-weight:600}
+body:has(.guided-app:not(.landing-app)) :is(.wf-page label,.wf-page legend,.wf-compact-preferences legend){font-size:14px}
+body:has(.guided-app:not(.landing-app)) :is(input:not([type=checkbox]),select,textarea){color:var(--gray-12);font-weight:400}
+body:has(.guided-app:not(.landing-app)) input::placeholder{color:var(--gray-11);opacity:1}
+body:has(.guided-app:not(.landing-app)) textarea::placeholder{color:var(--gray-11);opacity:1}
+body:has(.guided-app:not(.landing-app)) :is(.wf-heading p,.wizard-heading>p){font-size:14px;color:var(--gray-11)}
+body:has(.guided-app:not(.landing-app)) :is(.wf-browser-school,.wf-browser-meta,.wf-browser-heading span,.wf-browser-footer,.wf-small,.wf-page small,.wf-eyebrow,.wf-nav>p,.wf-compact .wf-text,.guest-storage-note,.save-state){font-size:13px;color:var(--gray-11)}
+body:has(.guided-app:not(.landing-app)) .wf-browser-meta>span{font-size:12px;color:var(--gray-11)}
+body:has(.guided-app:not(.landing-app)) .wf-browser-row .wf-text{color:var(--iris-11);font-weight:500}
+body:has(.guided-app:not(.landing-app)) :is(button,a,input,select,textarea,summary):focus-visible{outline-color:var(--iris-9)}

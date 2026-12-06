@@ -1,0 +1,19 @@
+[
+  {"path":"education.gpa.value","current":3.73,"incoming":"3.73","conflict":false},
+  {"path":"education.gpa.scale","current":4,"incoming":"4.0","conflict":false},
+  {"path":"language.TOEFL","current":106,"incoming":"106","conflict":false},
+  {"path":"language.IELTS","current":7,"incoming":"7.0","conflict":false},
+  {"path":"language.TOEFL","current":106,"incoming":107,"conflict":true},
+  {"path":"education.gpa.value","current":3.73,"incoming":3.74,"conflict":true},
+  {"path":"education.gpa.scale","current":4,"incoming":100,"conflict":true},
+  {"path":"language.TOEFL","current":null,"incoming":106,"conflict":false},
+  {"path":"language.TOEFL","current":0,"incoming":null,"conflict":true},
+  {"path":"language.TOEFL","current":0,"incoming":"0.0","conflict":false},
+  {"path":"education.courses","current":["Java","C++","数据结构"],"incoming":"Java， C++，数据结构","conflict":false},
+  {"path":"education.courses","current":["Java","C++","数据结构"],"incoming":"数据结构\nJava\nC++\n","conflict":false},
+  {"path":"education.courses","current":["Java","C++"],"incoming":["Java","数据结构"],"conflict":true},
+  {"path":"education.courses","current":["Java","C++"],"incoming":"[\"Java\",\"C++\"]","conflict":false},
+  {"path":"education.major","current":"Computer Science","incoming":" Computer   Science ","conflict":false},
+  {"path":"education.major","current":"Computer Science","incoming":"Software Engineering","conflict":true},
+  {"path":"language.TOEFL","current":106,"incoming":"0x6a","conflict":true}
+]

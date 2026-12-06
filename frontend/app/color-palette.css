@@ -1,0 +1,40 @@
+/* Watercolor UI palette. Keep the existing warm paper and all layout rules. */
+:root{
+ --ui-ink:#2c3041;
+ --ui-muted:#626d83;
+ --ui-border:#dce2ef;
+ --ui-input-line:#aab8d2;
+ --ui-blue-wash:#f6f8ff;
+ --ui-blue-soft:#edf3ff;
+ --ui-blue-line:#c5d3ee;
+ --ui-blue-ink:#465e8b;
+ --ui-blue-strong:#7c90ce;
+ --ui-lilac-wash:#f7f4fd;
+ --ui-lilac-soft:#eeebfa;
+ --ui-lilac-line:#c9bde7;
+ --ui-lilac-ink:#69598f;
+ --ui-action-bg:#e6edff;
+ --ui-action-hover:#d9e4fc;
+ --ui-action-ink:#40527d;
+ --ui-shadow:#2c304133;
+ --ui-backdrop:#2c304166;
+}
+.button:not(.secondary),.hero-action .button,.landing-primary,.landing-app .login-entry{
+ background:var(--ui-action-bg);
+ border-color:var(--ui-blue-line);
+ color:var(--ui-action-ink);
+}
+.button:not(.secondary):hover,.hero-action .button:hover,.landing-primary:hover:not(:disabled),.landing-app .login-entry:hover{
+ background:var(--ui-action-hover);
+ border-color:#a8b9e2;
+ color:var(--ui-action-ink);
+}
+.site-nav>a.current:after{border-top-color:var(--ui-blue-strong)}
+:root{--success:var(--ui-blue-ink);--success-soft:var(--ui-blue-soft)}
+/* Existing class and token names remain compatible with stored UI state. */
+.landing-app{--landing-mint:var(--ui-blue-soft)}
+.journey-mint{color:var(--ui-blue-ink)}
+.mint{color:var(--ui-blue-ink)}
+progress{accent-color:var(--ui-blue-strong)}
+progress::-webkit-progress-value{background:var(--ui-blue-strong)}
+progress::-moz-progress-bar{background:var(--ui-blue-strong)}

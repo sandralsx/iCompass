@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06",
+  "source_privacy_scan": "passed",
+  "agent_harness": {
+    "passed": 251,
+    "total": 251
+  },
+  "grounding_contracts": {
+    "matched": 18,
+    "total": 18
+  },
+  "agent_recovery": "passed: six crash boundaries",
+  "mcp_recovery": "passed: nine baseline/crash boundaries",
+  "python_ruff": "passed",
+  "python_format": "passed after formatting the new launcher",
+  "frontend": [
+    {
+      "name": "frontend-build-patched",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 22.91
+    },
+    {
+      "name": "typecheck-patched",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 6.2
+    },
+    {
+      "name": "background-editor-tests-compile",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 1.36
+    },
+    {
+      "name": "background-editor-tests",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.3
+    },
+    {
+      "name": "workspace-ui-tests-compile",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 2.64
+    },
+    {
+      "name": "workspace-ui-tests",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.2
+    },
+    {
+      "name": "auth-policy-tests-compile",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 1.7
+    },
+    {
+      "name": "auth-policy-tests",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.19
+    },
+    {
+      "name": "program-ui-tests-compile",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 1.47
+    },
+    {
+      "name": "program-ui-tests",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.19
+    },
+    {
+      "name": "progress-ui-tests-compile",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 1.31
+    },
+    {
+      "name": "progress-ui-tests",
+      "exit_code": 0,
+      "status": "passed",
+      "seconds": 0.22
+    }
+  ],
+  "browser_checks": [
+    "profile save and reload persistence",
+    "preset research dialog",
+    "two-program comparison",
+    "material progress and keyboard focus retention",
+    "writing suggestion acceptance and reload persistence",
+    "reset",
+    "mobile viewport: no document overflow",
+    "published demo loads without sign-in"
+  ],
+  "live_demo": "https://icompass-public-demo.tomato-star.chatgpt.site",
+  "next_version": "16.4.6",
+  "real_model_calls": 0,
+  "scope": "Local offline checks and browser demonstration; not a real model quality evaluation or complete production security audit."
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "university_id": "cmu",
+    "university": "Carnegie Mellon University",
+    "city": "Pittsburgh",
+    "domain": "cmu.edu",
+    "title": "Master of Science in Computer Science",
+    "degree": "MSCS",
+    "official_url": "https://csd.cs.cmu.edu/academics/masters/admissions",
+    "topics": "computer science",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "cmu",
+    "university": "Carnegie Mellon University",
+    "city": "Pittsburgh",
+    "domain": "cmu.edu",
+    "title": "Master of Software Engineering",
+    "degree": "MSE",
+    "official_url": "https://mse.s3d.cmu.edu/applicants/mse-as/apply.html",
+    "topics": "software engineering",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "berkeley",
+    "university": "University of California, Berkeley",
+    "city": "Berkeley",
+    "domain": "berkeley.edu",
+    "title": "Master of Engineering in EECS",
+    "degree": "MEng",
+    "official_url": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+    "topics": "computer science electrical engineering",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "stanford",
+    "university": "Stanford University",
+    "city": "Stanford",
+    "domain": "stanford.edu",
+    "title": "Master of Science in Computer Science",
+    "degree": "MS",
+    "official_url": "https://www.cs.stanford.edu/admissions/masters-admissions",
+    "topics": "computer science",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "cornell",
+    "university": "Cornell University",
+    "city": "Ithaca",
+    "domain": "cornell.edu",
+    "title": "Master of Engineering in Computer Science",
+    "degree": "MEng",
+    "official_url": "https://www.cs.cornell.edu/masters-engineering-computer-science",
+    "topics": "computer science software engineering",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "cornell",
+    "university": "Cornell University",
+    "city": "Ithaca",
+    "domain": "cornell.edu",
+    "title": "Master of Science in Computer Science",
+    "degree": "MS",
+    "official_url": "https://www.cs.cornell.edu/master-science-computer-science",
+    "topics": "computer science",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "illinois",
+    "university": "University of Illinois Urbana-Champaign",
+    "city": "Urbana-Champaign",
+    "domain": "illinois.edu",
+    "title": "Master of Computer Science",
+    "degree": "MCS",
+    "official_url": "https://siebelschool.illinois.edu/academics/graduate/professional-mcs",
+    "topics": "computer science",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  },
+  {
+    "university_id": "illinois",
+    "university": "University of Illinois Urbana-Champaign",
+    "city": "Chicago",
+    "domain": "illinois.edu",
+    "title": "Master of Computer Science in Chicago",
+    "degree": "MCS",
+    "official_url": "https://siebelschool.illinois.edu/academics/graduate/professional-mcs/chicago-master-computer-science",
+    "topics": "computer science",
+    "country": "US",
+    "checked_at": "2026-10-19T00:00:00+00:00"
+  }
+]

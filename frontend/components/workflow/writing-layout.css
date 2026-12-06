@@ -1,0 +1,44 @@
+/* Layout only. Colors, fonts, controls and surfaces use the existing workflow styles. */
+.wf-page.wf-compact .wl-columns{display:grid;grid-template-columns:180px minmax(0,1fr) 290px;gap:16px;align-items:start}
+.wf-page.wf-compact .wl-columns>*{min-width:0}
+.wl-directory{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto}
+.wl-directory nav{display:grid;gap:5px}
+.wl-directory .wf-doc-button{width:100%;text-align:left;overflow-wrap:anywhere}
+.wl-directory .wf-doc-button>span,.wl-directory .wf-doc-button>strong,.wl-directory .wf-doc-button>small{display:block}
+.wl-directory .wf-doc-button>small{margin-top:5px}
+.wl-story-select .wf-tag{margin-top:7px}
+.wl-stories>header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wl-story{margin-bottom:12px}
+.wl-story>.wf-text{display:block;padding-top:0}
+.wl-editor>header{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.wl-requirement-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+.wl-prompt p{white-space:pre-wrap;max-height:200px;overflow:auto}
+.wl-editor-label{display:block}
+.wf-page .wl-body-editor{width:100%;height:520px;min-height:360px;resize:vertical}
+.wl-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.wl-editor-footer>div:first-child{display:grid;gap:4px}
+.wl-export-actions{display:flex;align-items:center;gap:10px}
+.wl-teacher{position:sticky;top:18px}
+.wl-teacher>.wf-panel{margin-bottom:0}
+.wl-teacher .wf-panel>header{flex-wrap:wrap;gap:8px}
+.wl-teacher .wf-chat-actions{display:flex;flex-wrap:wrap;gap:10px}
+.wl-teacher .wf-messages{min-height:140px;max-height:320px;overflow:auto}
+.wl-teacher .wf-chat-compose textarea{min-height:84px}
+.wl-suggestions{margin-top:22px;padding-top:12px}
+.wl-suggestions>h2{margin:0 0 12px}
+.wl-suggestions>.wf-text{display:block;margin-top:8px}
+.wl-more-tools{margin-top:16px}
+.wl-more-tools>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wl-more-tools p{white-space:pre-wrap}
+.wl-directory-toggle{display:none}
+.wl-version-list .wf-version textarea{min-height:220px}
+@media(min-width:1500px){.wf-page.wf-compact .wl-columns{grid-template-columns:200px minmax(0,1fr) 320px;gap:20px}}
+@media(max-width:1200px){.wf-page.wf-compact .wl-columns{grid-template-columns:155px minmax(0,1fr) 260px;gap:12px}.wl-directory.wf-panel{padding:14px}.wl-teacher .wf-panel{padding:15px}}
+@media(max-width:1100px){.wf-page.wf-compact .wl-columns{grid-template-columns:minmax(0,1fr) 290px}.wl-directory{display:none;position:static}.wl-directory-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:16px;text-align:left}.wl-directory-toggle>span{margin-left:auto}.wf-page.wf-compact .wl-columns.directory-open{grid-template-columns:200px minmax(0,1fr)}.wf-page.wf-compact .wl-columns.directory-open>.wl-directory{display:block}.wf-page.wf-compact .wl-columns.directory-open>.wl-teacher{grid-column:1 / -1;position:static}}
+@media(max-width:760px){.wf-page.wf-compact .wl-columns,.wf-page.wf-compact .wl-columns.directory-open{grid-template-columns:minmax(0,1fr);gap:16px}.wf-page.wf-compact .wl-columns.directory-open>.wl-teacher{grid-column:auto}.wl-directory,.wl-teacher{position:static;max-height:none}.wl-directory nav{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-page .wl-body-editor{height:420px;min-height:300px}.wl-no-document{min-height:240px}.wl-directory-toggle>span{max-width:100px}.wl-editor-footer{align-items:flex-start}.wl-export-actions{flex-wrap:wrap}}
+.wl-stories>header{flex-wrap:wrap}.wl-stories>header>span{white-space:nowrap}
+
+@media(min-width:1101px){.wf-page.wf-compact.wf-sidebar-collapsed .wl-columns{grid-template-columns:235px minmax(0,1fr) 290px}}
+
+.wl-studio>.wf-toolbar>.wf-actions{flex-wrap:wrap;justify-content:flex-end}
+.wl-export-actions{flex-wrap:wrap}
