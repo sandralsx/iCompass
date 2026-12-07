@@ -1,3 +1,4 @@
+import {getLocale} from "@/lib/i18n";
 import type {Data,Row} from './types';
 import {resumeExperienceChange} from './resumeImport';
 
@@ -17,6 +18,6 @@ export function ResumeImportPreview({row,existing,selected,onToggle,fieldNames}:
   </section>;})}
   {row.data.fields.length>0&&<details><summary>查看识别出的基础信息 · {row.data.fields.length} 项</summary><ul className="bg-conflicts">{row.data.fields.map((field:Data,index:number)=><li key={index}><strong>{fieldNames[field.path]??field.path}</strong><span>{Array.isArray(field.value)?field.value.join('、'):String(field.value??'未提供')}</span>{field.source?.quote&&<small>原文：{field.source.quote}</small>}</li>)}</ul></details>}
   {entries.length===0&&<p className="wf-warning" role="status">本次未识别出可导入的独立经历，不代表简历没有经历。请展开原文，核对是否漏读项目、实习或工作内容。</p>}
-  <details><summary>查看文件提取原文，核对是否漏读</summary><p className="bg-muted">这是本地从文件提取的文字。若这里缺少某段内容，后续模型也无法读取它。</p>{(row.data.pages??[]).map((page:Data,index:number)=><section key={index}><h4>{page.page?'第 '+page.page+' 页':page.location||'文档文字'}</h4><div className="wf-prose">{page.text||'本页没有提取到文字'}</div></section>)}</details>
+  <details><summary>查看文件提取原文，核对是否漏读</summary><p className="bg-muted">这是本地从文件提取的文字。若这里缺少某段内容，后续模型也无法读取它。</p>{(row.data.pages??[]).map((page:Data,index:number)=><section key={index}><h4>{page.page?(getLocale()==='en'?'Page '+page.page:'第 '+page.page+' 页'):page.location||'文档文字'}</h4><div className="wf-prose">{page.text||'本页没有提取到文字'}</div></section>)}</details>
  </>;
 }

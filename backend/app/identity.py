@@ -24,6 +24,7 @@ from starlette.responses import JSONResponse
 
 from .database import Base, make_database
 from .models import Profile
+from .interface_language import current_language, normalize_language
 
 current_identity = ContextVar("icompass_identity", default=None)
 COOKIE = os.getenv("ICOMPASS_COOKIE_NAME", "icompass_session")
@@ -80,38 +81,42 @@ class IdentityStore:
                 from .advising import ResearchJob
                 from .seed import seed_programs
 
-                engine, factory = make_database(
-                    "sqlite:///" + str(self.root / (workspace + ".sqlite"))
-                )
-                Base.metadata.create_all(engine)
-                with factory() as session:
-                    for job in session.scalars(
-                        select(ResearchJob).where(ResearchJob.status.in_(["queued", "running"]))
-                    ):
-                        job.status = "failed"
-                        job.error = "服务重启中断了研究任务，请重试。"
-                    from .workflow_models import WorkflowRun, QueueJob
-                    from .workflow_runs import WORKER  # noqa: F401 -- register ORM/runtime models
+                # API and Worker have separate in-process locks. Serialize cold
+                # initialization through their shared identity database.
+                with self.connect() as initialization_lock:
+                    initialization_lock.execute("BEGIN IMMEDIATE")
+                    engine, factory = make_database(
+                        "sqlite:///" + str(self.root / (workspace + ".sqlite"))
+                    )
+                    Base.metadata.create_all(engine)
+                    with factory() as session:
+                        for job in session.scalars(
+                            select(ResearchJob).where(ResearchJob.status.in_(["queued", "running"]))
+                        ):
+                            job.status = "failed"
+                            job.error = "服务重启中断了研究任务，请重试。"
+                        from .workflow_models import WorkflowRun, QueueJob
+                        from .workflow_runs import WORKER  # noqa: F401 -- register ORM/runtime models
 
-                    for run in session.scalars(
-                        select(WorkflowRun).where(
-                            WorkflowRun.status.in_(["queued", "running", "waiting", "blocked"])
-                        )
-                    ):
-                        delivery = session.get(QueueJob, run.id)
-                        if delivery and delivery.status in {
-                            'ready',
-                            'leased',
-                            'waiting',
-                            'blocked',
-                        }:
-                            continue
-                        run.status = "interrupted"
-                        run.error = "服务重启中断了操作。输入和已保存结果仍保留，可重试。"
-                    session.commit()
-                    if self.seed:
-                        seed_programs(session)
-                self.pools[workspace] = (engine, factory)
+                        for run in session.scalars(
+                            select(WorkflowRun).where(
+                                WorkflowRun.status.in_(["queued", "running", "waiting", "blocked"])
+                            )
+                        ):
+                            delivery = session.get(QueueJob, run.id)
+                            if delivery and delivery.status in {
+                                'ready',
+                                'leased',
+                                'waiting',
+                                'blocked',
+                            }:
+                                continue
+                            run.status = "interrupted"
+                            run.error = "服务重启中断了操作。输入和已保存结果仍保留，可重试。"
+                        session.commit()
+                        if self.seed:
+                            seed_programs(session)
+                    self.pools[workspace] = (engine, factory)
             return self.pools[workspace][1]
 
     def factory(self):
@@ -466,6 +471,9 @@ class WorkspaceMiddleware:
                 {"detail": "请先登录，再开始项目研究或生成申请计划。"}, status_code=401
             )(scope, receive, send)
         token = current_identity.set(identity)
+        language_token = current_language.set(
+            normalize_language(request.headers.get('x-icompass-language'))
+        )
 
         async def sender(message):
             if message["type"] == "http.response.start":
@@ -482,3 +490,4 @@ class WorkspaceMiddleware:
             await self.app(scope, receive, sender)
         finally:
             current_identity.reset(token)
+            current_language.reset(language_token)

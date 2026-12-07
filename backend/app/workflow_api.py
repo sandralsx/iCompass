@@ -30,6 +30,7 @@ from .identity import current_identity
 from .advising import state_data, StandardProfile, institution_domain
 from .models import now_iso
 from .task_queue import queued_mode, enqueue, cancel
+from .interface_language import current_language
 from .resume_import import blank_new_experience, resume_field_conflict, normalize_resume_field
 
 AI_KINDS = {"advisor", "discover", "research", "recommend", "write", "contact", "coordinate"}
@@ -1000,6 +1001,7 @@ def make_workflow_router(factory, catalog=None):
         signature = fingerprint(
             {
                 "kind": payload.kind,
+                **({'interface_language': 'en'} if current_language.get() == 'en' else {}),
                 "data": data,
                 "preferences_revision": get(session, "preferences", "preferences").revision,
                 "background": state_data(session)["standard_profile"],
@@ -1043,6 +1045,7 @@ def make_workflow_router(factory, catalog=None):
             fingerprint=signature,
             payload={
                 "data": data,
+                "interface_language": current_language.get(),
                 "request_id": payload.request_id,
                 "input_signature": signature,
                 "input_versions": {

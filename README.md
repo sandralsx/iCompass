@@ -7,7 +7,11 @@ application progress and writing suggestions in one workspace. Built with
 Next.js / React / TypeScript, FastAPI / Pydantic, SQLAlchemy / SQLite and a
 custom Python Agent Runtime Harness.
 
-**[Open iCompass](https://sudden-premier-oliver-kissing.trycloudflare.com)** ·
+Choose **English** or **简体中文** on first visit, and switch languages from the
+header at any time. Both languages share the original interface and workflows;
+saved personal information, source quotations and document bodies keep their text.
+
+**[Open iCompass](https://ser-contractors-scales-world.trycloudflare.com)** ·
 **[Source](https://github.com/sandralsx/iCompass)** · [Architecture](docs/architecture.md)
 · [Deployment](docs/deployment.md) · [Testing](docs/testing.md) · [Attribution](docs/attribution.md)
 

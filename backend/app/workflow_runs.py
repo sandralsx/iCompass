@@ -1989,12 +1989,18 @@ async def execute_run(run_id, factory):
     if run_id in ACTIVE:
         return
     ACTIVE.add(run_id)
+    from .interface_language import current_language, normalize_language
+
+    language_token = None
     try:
         async with LIMIT:
             with factory() as session:
                 run = session.get(WorkflowRun, run_id)
                 if not run or run.status != "queued":
                     return
+                language_token = current_language.set(
+                    normalize_language(run.payload.get('interface_language'))
+                )
                 run.status = "running"
                 run.worker = WORKER
                 run.error = None
@@ -2099,5 +2105,7 @@ async def execute_run(run_id, factory):
         except LeaseLost:
             pass
     finally:
+        if language_token is not None:
+            current_language.reset(language_token)
         ACTIVE.discard(run_id)
         RUN_TASKS.pop(run_id, None)

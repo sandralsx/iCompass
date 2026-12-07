@@ -70,6 +70,10 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - name: Check English and Chinese interface translations
+        run: |
+          node node_modules/typescript/bin/tsc lib/i18n.ts --target es2022 --module commonjs --outDir ../.tmp/i18n-tests --skipLibCheck --resolveJsonModule --esModuleInterop
+          node --test tests/i18n.test.cjs
       - name: Check background import regressions
         run: |
           node node_modules/typescript/bin/tsc components/workflow/resumeImport.ts --target es2022 --module commonjs --outDir ../.tmp/background-editor-tests --skipLibCheck

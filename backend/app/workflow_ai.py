@@ -6,6 +6,7 @@ import os
 import httpx
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 from typing import Literal
+from .interface_language import model_system
 
 
 class ModelFormatError(ValueError):
@@ -127,7 +128,7 @@ async def model_json(context, schema, search=False, max_tokens=7000):
         "model": model,
         "max_tokens": max_tokens,
         "thinking": {"type": "disabled"},
-        "system": SYSTEM,
+        "system": model_system(SYSTEM),
         "messages": [{"role": "user", "content": prompt}],
     }
     endpoint = "https://api.deepseek.com/anthropic/v1/messages"
@@ -144,7 +145,7 @@ async def model_json(context, schema, search=False, max_tokens=7000):
             "thinking": {"type": "disabled"},
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": model_system(SYSTEM)},
                 {"role": "user", "content": prompt},
             ],
         }

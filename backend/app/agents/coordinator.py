@@ -39,7 +39,11 @@ def child(session, parent, key, agent, data, dependencies):
     row = WorkflowRun(
         kind=agent,
         fingerprint=fingerprint([parent.id, key]),
-        payload={'data': data, 'coordinator_id': parent.id},
+        payload={
+            'data': data,
+            'coordinator_id': parent.id,
+            'interface_language': parent.payload.get('interface_language', 'zh-CN'),
+        },
         status='blocked' if dependencies else 'queued',
         events=[{'at': now_iso(), 'text': '等待依赖任务。' if dependencies else '子任务已排队。'}],
     )

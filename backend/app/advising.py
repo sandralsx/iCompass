@@ -324,6 +324,8 @@ def fingerprint(value):
 
 
 async def web_research(prompt: str, output_model):
+    from .interface_language import current_language, model_system
+
     key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not key:
         raise ValueError("尚未配置 DeepSeek API Key。请在 backend/.env 中配置后重启后端。")
@@ -340,6 +342,8 @@ async def web_research(prompt: str, output_model):
         ],
         "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 4}],
     }
+    if current_language.get() == 'en':
+        body['system'] = model_system('')
     async with httpx.AsyncClient(trust_env=False, timeout=180) as client:
         response = await client.post(
             "https://api.deepseek.com/anthropic/v1/messages",

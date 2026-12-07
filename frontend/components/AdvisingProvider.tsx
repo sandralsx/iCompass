@@ -4,6 +4,7 @@ import { api, errorMessage, getIdentity, setIdentity, jsonBody, type Identity } 
 import type { AdvisingState } from "@/lib/advising";
 import type { Application, Program } from "@/lib/types";
 import type { StandardUserProfile } from "@/features/standard-profile/profile";
+import { languageHeaders } from "@/lib/i18n";
 import { AuthDialog } from "./AuthDialog";
 type Patch=Partial<Omit<AdvisingState,"ai_available">>;
 type SavedWorkspace={id:string;label:string;active:boolean};
@@ -45,7 +46,7 @@ export function AdvisingProvider({children}:{children:React.ReactNode}){
  async function retry(){if(failed.current)await update(failed.current);else await flush();}
  useEffect(()=>{
   function saveOnHide(){if(document.visibilityState==='hidden'&&pending.current)void flush().catch(()=>undefined);}
-  function saveOnExit(){const who=identityRef.current,value=pending.current;if(who&&value)void fetch('/api/v1/advising/state',{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-Token':who.csrf_token},body:JSON.stringify({standard_profile:value}),keepalive:true}).catch(()=>undefined);}
+  function saveOnExit(){const who=identityRef.current,value=pending.current;if(who&&value)void fetch('/api/v1/advising/state',{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-Token':who.csrf_token,...languageHeaders()},body:JSON.stringify({standard_profile:value}),keepalive:true}).catch(()=>undefined);}
   document.addEventListener('visibilitychange',saveOnHide);window.addEventListener('pagehide',saveOnExit);
   return()=>{document.removeEventListener('visibilitychange',saveOnHide);window.removeEventListener('pagehide',saveOnExit);};
  // The handler reads refs, and does not capture the profile from the initial render.

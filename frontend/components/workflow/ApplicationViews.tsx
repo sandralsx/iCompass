@@ -1,4 +1,5 @@
 "use client";
+import {translate} from "@/lib/i18n";
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {api} from '@/lib/api';
@@ -25,7 +26,7 @@ export function ProgressView({w,embedded=false}:{w:Workspace;embedded?:boolean})
   try{const saved=await w.patch(current,applicationProgressPatch(current,key,value));if(saved)w.setNotice('进度已保存');return !!saved;}
   catch(error){w.setError(error instanceof Error?error.message:'进度未保存，请重试。');return false;}
  }
- function exportCsv(){const headings=['学校','具体项目','申请季','截止日期','资料准备','提交状态','推荐信收件','学校结果','个人决定','个人备注','状态依据'];const rows=visible.map(a=>{const p=findRow(w.state,a.data.program_id)!,t=tracking(a);return [p.data.university,p.data.title,findRow(w.state,a.data.intake_id)?.data.label??'',t.deadline||displayDeadline(p),draftLabels[t.draft_status],submissionLabels[a.data.status as keyof typeof submissionLabels]??a.data.status,t.recommendations_received+'/'+(t.recommendations_required??'?'),resultLabels[t.result],decisionLabels[t.decision],a.data.notes??'',t.status_source];});downloadText('申请进度.csv','\uFEFF'+[headings,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
+ function exportCsv(){const headings=['学校','具体项目','申请季','截止日期','资料准备','提交状态','推荐信收件','学校结果','个人决定','个人备注','状态依据'];const rows=visible.map(a=>{const p=findRow(w.state,a.data.program_id)!,t=tracking(a);return [p.data.university,p.data.title,findRow(w.state,a.data.intake_id)?.data.label??'',t.deadline||displayDeadline(p),draftLabels[t.draft_status],submissionLabels[a.data.status as keyof typeof submissionLabels]??a.data.status,t.recommendations_received+'/'+(t.recommendations_required??'?'),resultLabels[t.result],decisionLabels[t.decision],a.data.notes??'',t.status_source];});downloadText(translate('申请进度.csv'),'\uFEFF'+[headings.map(x=>translate(x)),...rows.map(row=>row.map((value,i)=>[4,5,7,8,10].includes(i)?translate(String(value)):value))].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
  return <>
  <div className="wf-toolbar"><span className="wf-small">{apps.length} 个申请项目 · 修改后自动保存</span><div className="wf-actions"><button className="button secondary" disabled={!apps.length} onClick={exportCsv}>导出 CSV</button></div></div>
  <div className="wf-toolbar"><div className="wf-toggle">{[['all','全部'],...Object.entries(resultLabels)].map(([k,n])=><button key={k} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{n}</button>)}</div><label className="wf-filter-label">分组<select value={group} onChange={e=>setGroup(e.target.value)}><option value="none">不分组</option><option value="country">国家 / 地区</option><option value="university">学校</option></select></label></div>
@@ -37,7 +38,7 @@ function ProgressRows({w,heading,app,program,t,onEdit,onSave}:{w:Workspace;headi
  const name=program.data.title;
  const select=(key:string,value:string,options:Record<string,string>,label:string)=><select aria-label={name+'：'+label} value={value} disabled={w.busy} onChange={e=>void onSave(key,e.target.value)}>{Object.entries(options).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select>;
  return <>{heading&&<tr className="wf-progress-group"><th colSpan={8} scope="rowgroup">{heading}</th></tr>}<tr>
-  <th scope="row"><strong>{program.data.university}</strong><span>{program.data.title}</span><button className="wf-text" disabled={w.busy} onClick={onEdit}>更多记录 ↗</button></th>
+  <th scope="row"><strong translate="no">{program.data.university}</strong><span translate="no">{program.data.title}</span><button className="wf-text" disabled={w.busy} onClick={onEdit}>更多记录 ↗</button></th>
   <td><span className="wf-progress-deadline" title={t.deadline||displayDeadline(program)}>{t.deadline||displayDeadline(program)}</span></td>
   <td>{select('draft_status',t.draft_status,{...draftLabels,ready:'已备齐'},'资料准备')}</td>
   <td>{select('status',app.data.status,submissionLabels,'提交状态')}</td>

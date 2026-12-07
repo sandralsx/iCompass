@@ -25,6 +25,7 @@ def main():
     parser.add_argument('--node', default=shutil.which('node'))
     parser.add_argument('--cloudflared', default=shutil.which('cloudflared'))
     parser.add_argument('--env-file', type=Path, default=ROOT / 'backend/.env')
+    parser.add_argument('--build-dir', default='.next')
     parser.add_argument('--stop', action='store_true')
     args = parser.parse_args()
     STATE.mkdir(parents=True, exist_ok=True)
@@ -38,13 +39,16 @@ def main():
     major = int(
         subprocess.check_output([args.node, '--version'], text=True).strip()[1:].split('.')[0]
     )
-    if major < 22 or not (ROOT / 'frontend/.next/BUILD_ID').exists():
+    build = (ROOT / 'frontend' / args.build_dir).resolve()
+    if build.parent != (ROOT / 'frontend').resolve():
+        parser.error('The build directory must be directly inside frontend/.')
+    if major < 22 or not (build / 'BUILD_ID').exists():
         parser.error('Node.js 22+ and a completed frontend production build are required.')
-    standalone = ROOT / 'frontend/.next/standalone'
+    standalone = build / 'standalone'
     if not (standalone / 'server.js').exists():
         parser.error('Build the frontend with standalone output first.')
     shutil.copytree(ROOT / 'frontend/public', standalone / 'public', dirs_exist_ok=True)
-    shutil.copytree(ROOT / 'frontend/.next/static', standalone / '.next/static', dirs_exist_ok=True)
+    shutil.copytree(build / 'static', standalone / build.name / 'static', dirs_exist_ok=True)
     settings = dotenv_values(args.env_file) if args.env_file.exists() else {}
     model_env = {k: os.getenv(k) or settings.get(k) for k in ('DEEPSEEK_API_KEY', 'DEEPSEEK_MODEL')}
     if not (model_env['DEEPSEEK_API_KEY'] or '').strip():

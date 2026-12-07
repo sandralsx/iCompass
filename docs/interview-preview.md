@@ -1,6 +1,6 @@
 # Original application: temporary interview preview
 
-**[Open iCompass](https://sudden-premier-oliver-kissing.trycloudflare.com)**
+**[Open iCompass](https://ser-contractors-scales-world.trycloudflare.com)**
 
 The original Next.js interface, Python backend, independent queue Worker and real
 DeepSeek integration run on the host computer. Cloudflare forwards HTTPS requests
