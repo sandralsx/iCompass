@@ -74,6 +74,7 @@ jobs:
         run: |
           node node_modules/typescript/bin/tsc lib/i18n.ts --target es2022 --module commonjs --outDir ../.tmp/i18n-tests --skipLibCheck --resolveJsonModule --esModuleInterop
           node --test tests/i18n.test.cjs
+          node --test tests/demo-programs.test.cjs
       - name: Check background import regressions
         run: |
           node node_modules/typescript/bin/tsc components/workflow/resumeImport.ts --target es2022 --module commonjs --outDir ../.tmp/background-editor-tests --skipLibCheck
@@ -89,7 +90,7 @@ jobs:
           node --test tests/auth-policy.test.cjs
       - name: Check program comparison and chat keys
         run: |
-          node node_modules/typescript/bin/tsc components/workflow/programComparison.ts components/workflow/chatKeyboard.ts --target es2022 --module commonjs --outDir ../.tmp/program-ui-tests --skipLibCheck
+          node node_modules/typescript/bin/tsc components/workflow/programComparison.ts components/workflow/chatKeyboard.ts --target es2022 --module commonjs --outDir ../.tmp/program-ui-tests --skipLibCheck --resolveJsonModule --esModuleInterop
           node --test tests/program-comparison.test.cjs
       - name: Check editable application progress and view synchronization
         run: |

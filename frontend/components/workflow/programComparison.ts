@@ -1,4 +1,6 @@
 import {display,type Data} from './types';
+import {demoProgram,demoValue} from '../../lib/demoPrograms';
+import {getLocale} from '../../lib/i18n';
 
 export const comparisonColumns=[
  {key:'location',label:'国家 / 地区',width:125},
@@ -39,6 +41,12 @@ export function groupText(group:Data|Data[]|undefined):string{
 }
 
 export function comparisonValue(program:Data,key:string,detail?:Data,countries:Data[]=[]){
+ const illustrative=demoValue(program.university,program.title,key);
+ if(illustrative){
+  const demo=demoProgram(program.university,program.title);
+  const region=key==='location'&&(demo?.usComputerDemo||demo?.usFinanceDemo)?(getLocale()==='en'?(demo.regionEn??'United States'):(demo.regionZh??'美国'))+' · ':'';
+  return {text:region+illustrative,source:undefined};
+ }
  const reference=program.reference_data??{},groups=detail?.groups??{};
  const facts:Data={};
  for(const field of groups.introduction?.fields??[])facts[String(field.label).trim()]=field.value;

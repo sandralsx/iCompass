@@ -1,0 +1,416 @@
+[
+  {
+    "rid": "program-compass-65782",
+    "entry": {
+      "id": "compass-65782",
+      "source_url": "https://www.compassedu.hk/majr_65782",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "US",
+      "university": "Cornell University",
+      "city": "Ithaca, New York",
+      "title": "Master of Engineering in Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:13:28.754Z",
+      "details_checked_at": "2026-10-21T00:26:08.067Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.cs.cornell.edu/masters/apply/application"
+    }
+  },
+  {
+    "rid": "program-compass-72558",
+    "entry": {
+      "id": "compass-72558",
+      "source_url": "https://www.compassedu.hk/majr_72558",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "US",
+      "university": "Stanford University",
+      "city": "Palo Alto, California",
+      "title": "MS in Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:32.372Z",
+      "details_checked_at": "2026-10-21T12:40:29.469Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://cs.stanford.edu/"
+    }
+  },
+  {
+    "rid": "program-compass-50023",
+    "entry": {
+      "id": "compass-50023",
+      "source_url": "https://www.compassedu.hk/majr_50023",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University of Oxford",
+      "city": "Oxford",
+      "title": "MSc Advanced Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:38.418Z",
+      "details_checked_at": "2026-10-20T20:05:52.639Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science"
+    }
+  },
+  {
+    "rid": "program-compass-50043",
+    "entry": {
+      "id": "compass-50043",
+      "source_url": "https://www.compassedu.hk/majr_50043",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University of Oxford",
+      "city": "Oxford",
+      "title": "MSc Mathematics and Foundations of Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:43.150Z",
+      "details_checked_at": "2026-10-20T20:06:31.377Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematics-and-foundations-computer-science"
+    }
+  },
+  {
+    "rid": "program-compass-66832",
+    "entry": {
+      "id": "compass-66832",
+      "source_url": "https://www.compassedu.hk/majr_66832",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University of Cambridge",
+      "city": "Cambridge",
+      "title": "MPhil Advanced Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:45.566Z",
+      "details_checked_at": "2026-10-21T01:07:43.395Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs"
+    }
+  },
+  {
+    "rid": "program-compass-63393",
+    "entry": {
+      "id": "compass-63393",
+      "source_url": "https://www.compassedu.hk/majr_63393",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "CH",
+      "university": "Swiss Federal Institute of Technology Zurich",
+      "city": "Zurich",
+      "title": "MSc Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:54.019Z",
+      "details_checked_at": "2026-10-20T22:59:09.658Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html"
+    }
+  },
+  {
+    "rid": "program-compass-50591",
+    "entry": {
+      "id": "compass-50591",
+      "source_url": "https://www.compassedu.hk/majr_50591",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University College London",
+      "city": "London",
+      "title": "MSc Computer Science",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:52.742Z",
+      "details_checked_at": "2026-10-21T18:48:07.491Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/computer-science-msc"
+    }
+  },
+  {
+    "rid": "program-compass-50590",
+    "entry": {
+      "id": "compass-50590",
+      "source_url": "https://www.compassedu.hk/majr_50590",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University College London",
+      "city": "London",
+      "title": "MSc Computer Graphics, Vision and Imaging",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:52.741Z",
+      "details_checked_at": "2026-10-21T18:48:17.967Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/computer-graphics-vision-and-imaging-msc"
+    }
+  },
+  {
+    "rid": "program-compass-62199",
+    "entry": {
+      "id": "compass-62199",
+      "source_url": "https://www.compassedu.hk/majr_62199",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University College London",
+      "city": "London",
+      "title": "MSc Human-Computer Interaction",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:12:54.012Z",
+      "details_checked_at": "2026-10-20T22:29:29.728Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/human-computer-interaction-msc"
+    }
+  },
+  {
+    "rid": "program-compass-67795",
+    "entry": {
+      "id": "compass-67795",
+      "source_url": "https://www.compassedu.hk/majr_67795",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "SG",
+      "university": "National University of Singapore",
+      "city": "Singapore",
+      "title": "MSc Computer Engineering - General Track",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:13:11.967Z",
+      "details_checked_at": "2026-10-21T06:12:43.913Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://cde.nus.edu.sg/ece/graduate/msc-computer-engineering/"
+    }
+  },
+  {
+    "rid": "program-compass-77012",
+    "entry": {
+      "id": "compass-77012",
+      "source_url": "https://www.compassedu.hk/majr_77012",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "HK",
+      "university": "The University of Hong Kong",
+      "city": "Hong Kong",
+      "title": "MSc Computer Science (AI & Decentralized Technologies)",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:13:17.968Z",
+      "details_checked_at": "2026-10-21T16:17:07.282Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://master.cds.hku.hk/msccs/msccompsc-ai-decentralized-technologies-stream/#ai"
+    }
+  },
+  {
+    "rid": "program-compass-72173",
+    "entry": {
+      "id": "compass-72173",
+      "source_url": "https://www.compassedu.hk/majr_72173",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "HK",
+      "university": "The University of Hong Kong",
+      "city": "Hong Kong",
+      "title": "MSc Computer Science (Cyber Security Stream)",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:13:17.969Z",
+      "details_checked_at": "2026-10-21T12:27:32.124Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://master.cds.hku.hk/msccs/msc-in-computer-science-cyber-security-stream/#cyber"
+    }
+  },
+  {
+    "rid": "program-compass-72174",
+    "entry": {
+      "id": "compass-72174",
+      "source_url": "https://www.compassedu.hk/majr_72174",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "HK",
+      "university": "The University of Hong Kong",
+      "city": "Hong Kong",
+      "title": "MSc Computer Science (Financial Computing Stream)",
+      "topics": "computer science",
+      "imported_at": "2026-10-20T19:13:17.970Z",
+      "details_checked_at": "2026-10-21T12:27:38.611Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://master.cds.hku.hk/msccs/msc-in-computer-science-stream-financial-computing/#finance"
+    }
+  },
+  {
+    "rid": "program-compass-65569",
+    "entry": {
+      "id": "compass-65569",
+      "source_url": "https://www.compassedu.hk/majr_65569",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "US",
+      "university": "Massachusetts Institute of Technology",
+      "city": "Cambridge, Massachusetts",
+      "title": "Master of Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:32.346Z",
+      "details_checked_at": "2026-10-21T00:12:53.315Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://mitsloan.mit.edu/mfin"
+    }
+  },
+  {
+    "rid": "program-compass-50116",
+    "entry": {
+      "id": "compass-50116",
+      "source_url": "https://www.compassedu.hk/majr_50116",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Climate Change, Management and Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:33.583Z",
+      "details_checked_at": "2026-10-21T18:37:11.423Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/climate-change-management-finance/"
+    }
+  },
+  {
+    "rid": "program-compass-50118",
+    "entry": {
+      "id": "compass-50118",
+      "source_url": "https://www.compassedu.hk/majr_50118",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:33.588Z",
+      "details_checked_at": "2026-10-21T18:37:15.477Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/finance/"
+    }
+  },
+  {
+    "rid": "program-compass-50119",
+    "entry": {
+      "id": "compass-50119",
+      "source_url": "https://www.compassedu.hk/majr_50119",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Finance and Accounting",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:33.588Z",
+      "details_checked_at": "2026-10-21T18:37:17.426Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/finance-accounting/"
+    }
+  },
+  {
+    "rid": "program-compass-50104",
+    "entry": {
+      "id": "compass-50104",
+      "source_url": "https://www.compassedu.hk/majr_50104",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Mathematics and Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:34.762Z",
+      "details_checked_at": "2026-10-21T18:36:51.482Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/mathematics-finance/"
+    }
+  },
+  {
+    "rid": "program-compass-50087",
+    "entry": {
+      "id": "compass-50087",
+      "source_url": "https://www.compassedu.hk/majr_50087",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Responsible Mining and Metals Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:33.590Z",
+      "details_checked_at": "2026-10-21T18:36:29.777Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/responsible-mining-metals-finance/"
+    }
+  },
+  {
+    "rid": "program-compass-66661",
+    "entry": {
+      "id": "compass-66661",
+      "source_url": "https://www.compassedu.hk/majr_66661",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "Imperial College London",
+      "city": "London",
+      "title": "MSc Statistics (Statistical Finance)",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:35.937Z",
+      "details_checked_at": "2026-10-21T01:02:02.772Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics-statistical-finance/"
+    }
+  },
+  {
+    "rid": "program-compass-65701",
+    "entry": {
+      "id": "compass-65701",
+      "source_url": "https://www.compassedu.hk/majr_65701",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "US",
+      "university": "Stanford University",
+      "city": "Palo Alto, California",
+      "title": "MS in ICME-Mathematical & Computational Finance Track",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:34.765Z",
+      "details_checked_at": "2026-10-21T00:19:12.500Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://icme.stanford.edu/academics-admission/master-science"
+    }
+  },
+  {
+    "rid": "program-compass-50039",
+    "entry": {
+      "id": "compass-50039",
+      "source_url": "https://www.compassedu.hk/majr_50039",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University of Oxford",
+      "city": "Oxford",
+      "title": "MSc Law and Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:39.531Z",
+      "details_checked_at": "2026-10-20T20:06:24.674Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-law-and-finance"
+    }
+  },
+  {
+    "rid": "program-compass-50040",
+    "entry": {
+      "id": "compass-50040",
+      "source_url": "https://www.compassedu.hk/majr_50040",
+      "source_name": "Public program directory (illustrative details)",
+      "country": "GB",
+      "university": "University of Oxford",
+      "city": "Oxford",
+      "title": "MSc Mathematical and Computational Finance",
+      "topics": "computer science finance",
+      "imported_at": "2026-10-20T19:12:40.741Z",
+      "details_checked_at": "2026-10-20T20:06:19.489Z",
+      "source_type": "third_party",
+      "capture_state": "illustrative_demo",
+      "official_url": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematical-and-computational-finance"
+    }
+  }
+]

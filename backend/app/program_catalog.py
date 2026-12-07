@@ -5,6 +5,7 @@ Official facts and explicitly labelled third-party references use separate table
 import copy
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -273,6 +274,12 @@ class ProgramCatalog:
                 Path(__file__).with_name('program_catalog_seed.json').read_text(encoding='utf-8')
             ):
                 self.put(raw, verification='official_directory', checked_at=raw['checked_at'])
+            if os.getenv('ICOMPASS_DEMO_CATALOG') == '1':
+                for item in json.loads(
+                    Path(__file__).with_name('demo_reference_seed.json').read_text(encoding='utf-8')
+                ):
+                    if self.reference(item['rid']) is None:
+                        self.put_reference(item['rid'], 'program', item['entry'])
 
     def put_reference(self, rid, kind, data):
         with self.factory() as session:

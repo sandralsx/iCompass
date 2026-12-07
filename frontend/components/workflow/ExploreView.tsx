@@ -8,6 +8,7 @@ import {CompactPreferences} from './CompactPreferences';
 import {WorkspaceDialog as ExploreDialog} from './WorkspaceTools';
 import {ChatPanel} from './ChatPanel';
 import {ProgramDetail} from './ProgramCard';
+import {demoProgram,demoProgramNames} from '@/lib/demoPrograms';
 import {hasExplorationHistory} from './workspaceNavigation';
 type CatalogResult={total:number;ranking_edition:number|null;reference_more?:boolean;programs:(Row&{ranking?:{rank:number;display:string;edition:number}|null})[];coverage:{programs:number;universities:number;coverage:string;reference_programs?:number;reference_universities?:number;reference_import?:Data}};
 export function ExploreView({w}:{w:Workspace}){
@@ -53,7 +54,12 @@ export function ExploreView({w}:{w:Workspace}){
   if(!program.id.startsWith('catalog-'))return program;
   return w.act(()=>api<Row>('/workflow/catalog/programs/'+program.id+'/open',jsonBody('POST',{})),'');
  }
- async function openProgram(program:Row){const opened=await ensureProgram(program);if(opened)setSelected(opened);}
+ async function openProgram(program:Row){
+  // Viewing demo details is read-only; only shortlist actions attach a record.
+  const demo=demoProgram(program.data.university,program.data.title);
+  if(demo?.usComputerDemo||demo?.usFinanceDemo){setSelected(program);return;}
+  const opened=await ensureProgram(program);if(opened)setSelected(opened);
+ }
  async function addCandidate(program:Row){
   const owned=recordOf(w.state,'program').find(p=>p.id===program.id||p.data.official_url.replace(/\/$/,'')===program.data.official_url.replace(/\/$/,'')||(p.data.reference_data?.source_url&&p.data.reference_data.source_url===program.data.reference_data?.source_url));
   const candidate=candidates.find(c=>c.data.program_id===(owned?.id??program.id));
@@ -74,8 +80,9 @@ export function ExploreView({w}:{w:Workspace}){
     const candidate=candidates.find(r=>r.data.program_id===(own?.id??program.id));
     const country=w.state!.catalog.countries.find((c:Data)=>c.id===program.data.country)?.label??(program.data.country||'未提供地区');
     const info=program.data.catalog_info;
+    const shown=demoProgramNames(program.data.university,program.data.title);
     return <article className="wf-browser-row" key={program.id}>
-     <div className="wf-browser-row-copy"><p translate="no" className="wf-browser-school">{program.data.university}</p><h3><button translate="no" onClick={()=>void openProgram(program)}>{program.data.title}</button></h3><p className="wf-browser-meta">{country}{program.ranking&&<span> · {sort==='qs'?'QS':'US News'} {program.ranking.display}</span>}</p>{info?.verification!=='third_party'&&<p className="wf-program-provenance"><a href={program.data.official_url} target="_blank" rel="noopener noreferrer">项目官网 ↗</a></p>}
+     <div className="wf-browser-row-copy"><p translate="no" className="wf-browser-school">{shown.university}</p><h3><button translate="no" onClick={()=>void openProgram(program)}>{shown.title}</button></h3><p className="wf-browser-meta">{country}{program.ranking&&<span> · {sort==='qs'?'QS':'US News'} {program.ranking.display}</span>}</p>{info?.verification!=='third_party'&&<p className="wf-program-provenance"><a href={program.data.official_url} target="_blank" rel="noopener noreferrer">项目官网 ↗</a></p>}
      </div><div className="wf-browser-row-actions"><button className="wf-text" onClick={()=>void openProgram(program)}>查看详情 ↗</button><button className="button secondary" disabled={w.busy} aria-pressed={!!candidate} title={candidate?"点击移出选校表":"加入选校表"} onClick={()=>void addCandidate(program)} aria-label={(candidate?'已加入选校表：':'加入选校表：')+program.data.title}>{candidate?'已加入选校表 · 取消':'加入选校表'}</button></div>
     </article>;
    })}{active&&!loading&&!programs.length&&!catalogError&&<div className="wf-browser-empty"><h3>项目库中暂未找到匹配项目</h3><p>调整筛选条件或关键词后重新查找，也可以向右侧项目探索助手咨询。</p></div>}</div>

@@ -11,7 +11,11 @@ Choose **English** or **简体中文** on first visit, and switch languages from
 header at any time. Both languages share the original interface and workflows;
 saved personal information, source quotations and document bodies keep their text.
 
-**[Open iCompass](https://boxed-competitive-sweet-deliver.trycloudflare.com)** ·
+For interview walkthroughs, the first computer science and finance search pages
+include clearly marked illustrative program details in both languages. Fees,
+deadlines and admissions requirements in those demo entries are estimates.
+
+**[Open iCompass](https://earlier-about-adware-net.trycloudflare.com)** ·
 **[Source](https://github.com/sandralsx/iCompass)** · [Architecture](docs/architecture.md)
 · [Deployment](docs/deployment.md) · [Testing](docs/testing.md) · [Attribution](docs/attribution.md)
 

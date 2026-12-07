@@ -1,5 +1,6 @@
 "use client";
-import {translate} from "@/lib/i18n";
+import {getLocale,translate} from "@/lib/i18n";
+import {demoProgram,demoProgramNames,demoValue} from "@/lib/demoPrograms";
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {api} from '@/lib/api';
@@ -36,25 +37,27 @@ export function ProgressView({w,embedded=false}:{w:Workspace;embedded?:boolean})
 }
 function ProgressRows({w,heading,app,program,t,onEdit,onSave}:{w:Workspace;heading:string;app:Row;program:Row;t:Data;onEdit:()=>void;onSave:(key:string,value:unknown)=>Promise<boolean>}){
  const name=program.data.title;
+ const demo=demoProgram(program.data.university,name);
+ const shown=demoProgramNames(program.data.university,name);
  const select=(key:string,value:string,options:Record<string,string>,label:string)=><select aria-label={name+'：'+label} value={value} disabled={w.busy} onChange={e=>void onSave(key,e.target.value)}>{Object.entries(options).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select>;
  return <>{heading&&<tr className="wf-progress-group"><th colSpan={8} scope="rowgroup">{heading}</th></tr>}<tr>
-  <th scope="row"><strong translate="no">{program.data.university}</strong><span translate="no">{program.data.title}</span><button className="wf-text" disabled={w.busy} onClick={onEdit}>更多记录 ↗</button></th>
+  <th scope="row"><strong translate="no">{shown.university}</strong><span translate="no">{shown.title}</span><button className="wf-text" disabled={w.busy} onClick={onEdit}>更多记录 ↗</button></th>
   <td><span className="wf-progress-deadline" title={t.deadline||displayDeadline(program)}>{t.deadline||displayDeadline(program)}</span></td>
   <td>{select('draft_status',t.draft_status,{...draftLabels,ready:'已备齐'},'资料准备')}</td>
   <td>{select('status',app.data.status,submissionLabels,'提交状态')}</td>
-  <td><div className="wf-progress-receipts"><label><span>已收</span><ProgressInput value={t.recommendations_received} type="number" label={name+'：已收推荐信'} disabled={w.busy} onSave={value=>onSave('recommendations_received',value===''?0:Number(value))}/></label><span>/</span><label><span>所需</span><ProgressInput value={t.recommendations_required??''} type="number" label={name+'：所需推荐信'} disabled={w.busy} onSave={value=>onSave('recommendations_required',value===''?null:Number(value))}/></label></div></td>
+  <td><div className="wf-progress-receipts"><label><span>已收</span><ProgressInput value={t.recommendations_received} type="number" label={name+'：已收推荐信'} disabled={w.busy} onSave={value=>onSave('recommendations_received',value===''?0:Number(value))}/></label><span>/</span><label><span>所需</span><ProgressInput value={t.recommendations_required??''} type="number" label={name+'：所需推荐信'} hint={demo?String(demo.recommendations):undefined} disabled={w.busy} onSave={value=>onSave('recommendations_required',value===''?null:Number(value))}/></label></div></td>
   <td>{select('result',t.result,resultLabels,'学校结果')}</td>
   <td>{select('decision',t.decision,decisionLabels,'我的决定')}</td>
   <td><ProgressInput value={app.data.notes??''} type="notes" label={name+'：个人备注'} disabled={w.busy} onSave={value=>onSave('notes',value)}/></td>
  </tr></>;
 }
 
-function ProgressInput({value,type,label,disabled,onSave}:{value:string|number;type:'number'|'notes';label:string;disabled:boolean;onSave:(value:string)=>Promise<boolean>}){
+function ProgressInput({value,type,label,disabled,onSave,hint}:{value:string|number;type:'number'|'notes';label:string;disabled:boolean;hint?:string;onSave:(value:string)=>Promise<boolean>}){
  const [draft,setDraft]=useState(String(value)),[error,setError]=useState(false),focused=useRef(false),saving=useRef(false);
  useEffect(()=>{if(!focused.current){setDraft(String(value));setError(false);}},[value]);
  const props={value:draft,'aria-label':label,'aria-invalid':error||undefined,disabled,onFocus:()=>{focused.current=true;},onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>{setDraft(e.target.value);setError(false);},onBlur:async()=>{focused.current=false;if(saving.current||draft===String(value))return;saving.current=true;try{setError(!await onSave(draft));}finally{saving.current=false;}}};
  if(type==='notes')return <textarea {...props} rows={2} maxLength={5000} placeholder="填写备注"/>;
- return <input {...props} type="number" min={0} max={20} step={1} placeholder="未知" onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}if(e.key==='Escape'){e.preventDefault();setDraft(String(value));setError(false);}}}/>;
+ return <input {...props} type="number" min={0} max={20} step={1} placeholder={hint??"未知"} title={hint&&value===''?(getLocale()==='en'?'Suggested letter count; not saved':'建议准备数量，未写入记录'):undefined} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}if(e.key==='Escape'){e.preventDefault();setDraft(String(value));setError(false);}}}/>;
 }
 
-function displayDeadline(program:Row){const value=program.data.fields?.deadlines?.value;return typeof value==='string'?value:'未提供';}
+function displayDeadline(program:Row){const value=program.data.fields?.deadlines?.value;return demoValue(program.data.university,program.data.title,'deadlines')||(typeof value==='string'&&value.trim()?value:'未提供');}

@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {comparisonColumns,comparisonValue,groupText}=require('../../.tmp/program-ui-tests/programComparison.js');
-const {sendOnEnter}=require('../../.tmp/program-ui-tests/chatKeyboard.js');
+const {comparisonColumns,comparisonValue,groupText}=require('../../.tmp/program-ui-tests/components/workflow/programComparison.js');
+const {sendOnEnter}=require('../../.tmp/program-ui-tests/components/workflow/chatKeyboard.js');
 const program={country:'HK',reference_data:{source_url:'https://example.com/reference',fields:{duration:'1年'}}};
 const detail={groups:{introduction:{fields:[{label:'项目学费',value:'460000港币/年'},{label:'面试形式',value:'真人群面'}]},academic_requirements:[{text:'需要相关学士学位<br>可能需要补修课程'}],gpa_requirements:{text:'GPA {{score}}'},language_requirements:{exams:[{test:'托福（新版）',scores:[{label:'总分',value:'4.5',year:2027,applies_to:'2026年1月后考试'}]}]},application_cycles:{intakes:[{label:'2027 秋季',rounds:[{label:'Round 1',date:'2026-12-15',timezone:'HKT'}]}]},curriculum:{courses:[{name_zh:'金融',name:'Finance',category:'核心'}]}}};
 test('hard requirements precede combined curriculum information',()=>{

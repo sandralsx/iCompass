@@ -77,6 +77,7 @@ def main():
         'ICOMPASS_COOKIE_NAME': 'icompass_preview_session',
         'COOKIE_SECURE': '1',
         'CATALOG_AUTO_REFRESH': '0',
+        'ICOMPASS_DEMO_CATALOG': '1',
         'NEXT_TELEMETRY_DISABLED': '1',
         'PYTHONUNBUFFERED': '1',
     }
