@@ -7,6 +7,7 @@ application progress and writing suggestions in one workspace. Built with
 Next.js / React / TypeScript, FastAPI / Pydantic, SQLAlchemy / SQLite and a
 custom Python Agent Runtime Harness.
 
+**[Open iCompass](https://eating-reward-chocolate-dating.trycloudflare.com)** ·
 **[Source](https://github.com/sandralsx/iCompass)** · [Architecture](docs/architecture.md)
 · [Deployment](docs/deployment.md) · [Testing](docs/testing.md) · [Attribution](docs/attribution.md)
 
@@ -18,7 +19,10 @@ custom Python Agent Runtime Harness.
 | Full online deployment | The same original application, with real model calls configured through backend runtime secrets. | Dedicated persistent cloud volume. |
 
 See [deployment instructions](docs/deployment.md) for the production container.
-A public application URL will be added after cloud deployment and live verification.
+The linked interview preview runs the original application and real AI through a
+temporary tunnel to an isolated local instance. It is available while the host
+computer and preview processes are running; the address changes after restarting
+the tunnel. See [preview instructions](docs/interview-preview.md).
 
 ## Implemented capabilities
 
