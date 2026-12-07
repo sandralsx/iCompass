@@ -80,3 +80,12 @@
 .landing-journey .journey-step{color:inherit;text-decoration:none;border-radius:8px}
 .landing-journey .journey-step:hover{background:#f0ecfb}
 .landing-journey .journey-step:focus-visible{outline:2px solid #8e76bd;outline-offset:5px}
+
+/* English labels need room to wrap within each step. */
+html[lang=en] .landing-journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+html[lang=en] .landing-journey>li,html[lang=en] .landing-journey>li:last-child{min-width:0;display:block}
+html[lang=en] .landing-journey .journey-step{min-width:0;max-width:100%;gap:16px}
+html[lang=en] .landing-journey .journey-step>div{min-width:0}
+html[lang=en] .landing-journey h2,html[lang=en] .landing-journey p{white-space:normal;overflow-wrap:break-word}
+html[lang=en] .landing-journey .journey-arrow{display:none}
+@media(max-width:760px){html[lang=en] .landing-journey{grid-template-columns:minmax(0,1fr)}}
