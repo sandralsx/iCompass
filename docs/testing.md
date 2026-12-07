@@ -24,6 +24,7 @@ Never run against personal workspaces.
 
 Frontend: run npm ci, npm run typecheck and npm run build inside frontend/.
 
-Static demo: run `python -m http.server 4173 --directory site/dist --bind 127.0.0.1`
-from the root and open http://127.0.0.1:4173. Check profile save, research examples,
-comparison, material progress, draft editing, reload persistence and reset.
+Container: `docker build -t icompass:smoke .` then
+`python scripts/smoke_container.py`. This requires Docker on Linux and uses only
+synthetic data, a synthetic credential and a disposable named volume. See
+[deployment](deployment.md) for the separate live model validation.

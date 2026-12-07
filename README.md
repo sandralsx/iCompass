@@ -7,19 +7,18 @@ application progress and writing suggestions in one workspace. Built with
 Next.js / React / TypeScript, FastAPI / Pydantic, SQLAlchemy / SQLite and a
 custom Python Agent Runtime Harness.
 
-**[Live interactive demo](https://icompass-public-demo.tomato-star.chatgpt.site)** ·
 **[Source](https://github.com/sandralsx/iCompass)** · [Architecture](docs/architecture.md)
-· [Testing](docs/testing.md) · [Demo source](site/) · [Attribution](docs/attribution.md)
+· [Deployment](docs/deployment.md) · [Testing](docs/testing.md) · [Attribution](docs/attribution.md)
 
 ## Explore the project
 
 | Mode | Behavior | Storage |
 | --- | --- | --- |
-| Public interactive demo | Edit a fictional profile, inspect preset evidence, compare programs, track materials and edit a sample draft. Research/writing are explicitly simulated; no login or API key. | Visitor's browser only, with a reset control. |
-| Full local application | Original frontend, Python API, independent Worker, MCP official-page reader and configured model adapter. | Fresh local SQLite workspaces and upload directories. |
+| Local application | Original frontend, Python API, independent Worker, MCP official-page reader and configured model adapter. | Fresh local SQLite workspaces and upload directories. |
+| Full online deployment | The same original application, with real model calls configured through backend runtime secrets. | Dedicated persistent cloud volume. |
 
-The independent demo in site/ does not host Python, call a live model, fetch school
-pages or process uploads. The full implementation and isolated tests are included.
+See [deployment instructions](docs/deployment.md) for the production container.
+A public application URL will be added after cloud deployment and live verification.
 
 ## Implemented capabilities
 
@@ -94,7 +93,8 @@ backend/app/queue_worker.py    Independent Worker
 backend/tests/                Isolated tests and synthetic fixtures
 frontend/                     Original Next.js application
 scripts/                      Offline evaluation and recovery replay
-site/                         Browser-local demonstration
+deploy/                       Full-application process supervisor and reverse proxy
+Dockerfile                    Original frontend + Python API + Worker image
 docs/                         Public architecture and verification
 licenses/                     Upstream software and font licenses
 ```

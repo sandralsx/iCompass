@@ -107,6 +107,14 @@ def create_app(database_url: str | None = None, seed: bool = True) -> FastAPI:
     app.state.identities = identities
     app.state.catalog = catalog
     app.state.portal_browsers = portal_browsers
+
+    @app.get("/healthz", include_in_schema=False)
+    def readiness():
+        # Infrastructure probes must not create anonymous workspaces or sessions.
+        with engine.connect() as connection:
+            connection.execute(select(1))
+        return {"status": "ok"}
+
     app.add_middleware(WorkspaceMiddleware, store=identities)
     app.include_router(auth_router(identities))
     app.include_router(build_router(identities.factory))

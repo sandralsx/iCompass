@@ -9,9 +9,11 @@
 - Python lint and formatting, frontend typecheck and production build passed.
 - Five existing frontend regression groups passed: resume import, navigation, auth policy,
   program comparison/chat keyboard and application progress/workspace sync.
-- Browser checks passed: profile save/reload, research example, comparison, material progress,
-  explicit writing acceptance/reload, reset and mobile overflow inspection.
-- Public Site publication succeeded; the live page and a material-progress interaction were checked.
+
+The separate static demonstration and its checks have been removed from this release.
+Production container checks run separately in the Production container workflow.
+Cloud publication and real model validation are pending hosting account access;
+the earlier local checks above do not establish those results.
 
 ## Release-only adjustments
 

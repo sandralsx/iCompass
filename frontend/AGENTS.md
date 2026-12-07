@@ -16,7 +16,8 @@ generated Next.js rules above. Read locally bundled Next.js documentation before
 editing frontend code. The build may update generated `next-env.d.ts` and add its
 output directory to `tsconfig.json`; do not remove existing entries.
 
-For this copy use `NEXT_DIST_DIR=.next-clean` and
-`API_INTERNAL_URL=http://127.0.0.1:8400`. Production build output must not overlap
-another running copy. Existing scripts are `typecheck`, `build`, `dev`, `start`;
+For local development alongside another copy use `NEXT_DIST_DIR=.next-clean` and
+`API_INTERNAL_URL=http://127.0.0.1:8400`. The isolated Docker build uses `.next`
+and standalone output. Production build output must not overlap another running
+copy. Existing scripts are `typecheck`, `build`, `dev`, `start`;
 there is no `lint` script. Dependencies and lockfile must stay synchronized.

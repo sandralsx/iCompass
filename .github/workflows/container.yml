@@ -1,0 +1,12 @@
+name: Production container
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t icompass:smoke .
+      - run: python scripts/smoke_container.py

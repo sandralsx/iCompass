@@ -36,4 +36,3 @@ artifacts/
 Thumbs.db
 .openai/.local/
 .openai/local-state.json
-site/.openai/

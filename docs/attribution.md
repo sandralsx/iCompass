@@ -8,8 +8,7 @@
   development references and conversations are not bundled.
 - Historical QS ranking databases and runtime catalog snapshots are not distributed.
   Optional rankings require separately supplied local data.
-- Demo universities, applicant details, requirements and drafts are fictional fixtures,
-  not verified admissions guidance or real user records.
+- Test applicants, requirements and drafts are synthetic fixtures, not real user records.
 
 The source-only copy excludes personal databases, uploads, exports, sessions,
 credentials, backups, logs, resume drafts and interview/conversation handoffs.

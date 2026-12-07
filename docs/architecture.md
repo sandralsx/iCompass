@@ -38,5 +38,5 @@ One MCP Server exposes read_official_page over stdio. Extraction stays in the ba
 Sources, contiguous quotes, numbers and selected subject/cycle/policy bindings are
 checked; these checks do not constitute general semantic entailment.
 
-site/ is an independent static demo. Fictional records stay in browser localStorage.
-It has no Python service, model credentials, real network research or private uploads.
+The production container runs the original frontend, API and independent Worker.
+See [deployment](deployment.md) for persistent storage and backend-only model secrets.

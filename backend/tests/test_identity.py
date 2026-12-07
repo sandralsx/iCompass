@@ -13,6 +13,17 @@ def app(tmp_path):
     return create_app(f"sqlite:///{tmp_path / 'identity-test.db'}")
 
 
+def test_readiness_does_not_create_a_guest_workspace(app):
+    with TestClient(app) as client:
+        for _ in range(3):
+            response = client.get('/healthz')
+            assert response.status_code == 200
+            assert response.json() == {'status': 'ok'}
+            assert 'set-cookie' not in response.headers
+        with app.state.identities.connect() as db:
+            assert db.execute('SELECT COUNT(*) FROM workspaces').fetchone()[0] == 0
+
+
 def patch(client, university, step=1):
     profile = StandardProfile().model_dump()
     profile['education']['university'] = university
