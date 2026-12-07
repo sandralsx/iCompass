@@ -80,6 +80,10 @@ typecheck, five existing frontend regression groups, ten identity/readiness test
 Python lint/format and the public-source privacy scan. No live model was called.
 These checks do not substitute for the Linux container workflow or cloud checks.
 
+The Linux image build and all container smoke checks passed in
+[GitHub Actions](https://github.com/sandralsx/iCompass/actions/runs/47754826460)
+on 2026-12-07. Cloud deployment and live model validation remain pending.
+
 The Production container workflow builds the Linux image and checks homepage
 delivery, secure cookies, same-origin CSRF validation, persistence across restart
 and fail-fast behavior after killing the Worker. It uses a synthetic credential
